@@ -35,7 +35,9 @@ class DistributionTest(unittest.TestCase):
                         req=Request(base+path,data=data,headers=h)
                         with OPENER.open(req,timeout=8) as r:
                             return r.read()
-                    self.assertIn('id="root"', http('/', auth=False).decode())
+                    self.assertIn('id="archiveMode"', http('/', auth=False).decode())
+                    self.assertIn('id="root"', http('/classic.html', auth=False).decode())
+                    self.assertIn('switchMode', http('/approved/archive.mjs', auth=False).decode())
                     with self.assertRaises(HTTPError) as denied:
                         http('/api/v1/files', auth=False)
                     self.assertEqual(denied.exception.code, 401)

@@ -40,14 +40,14 @@ try{
   assert.equal(job.done,true);assert.match(job.archive_no,/^\d{8}$/);assert.equal(job.code,'ARCHIVE_PARTIAL');
   browser=await chromium.launch(process.env.PROMPTBOX_BROWSER_EXECUTABLE?{executablePath:process.env.PROMPTBOX_BROWSER_EXECUTABLE}:{});
   const p=await browser.newPage({viewport:{width:1280,height:820}});const pageErrors=[];p.on('pageerror',e=>pageErrors.push(e.message));
-  await p.goto(base);await p.getByRole('link',{name:'API 归档库'}).click();
+  await p.goto(base);await p.getByRole('button',{name:/API 归档库/}).click();
   await p.getByLabel('网关 API 密钥').fill(token);await p.getByRole('button',{name:'连接归档库'}).click();
   await p.getByRole('button',{name:new RegExp(job.archive_no)}).click();await p.getByRole('button',{name:'查看原文'}).click();
-  assert.equal(await p.locator('pre').textContent(),original);
+  assert.equal(await p.locator('#detail pre').textContent(),original);
   if(process.env.PROMPTBOX_TEST_SCREENSHOT)await p.screenshot({path:process.env.PROMPTBOX_TEST_SCREENSHOT,fullPage:true});
-  await p.getByRole('button',{name:'断开连接'}).click();assert.equal(await p.locator('pre').count(),0);
-  await p.getByRole('link',{name:/返回本地提示词库/}).click();
-  await p.getByRole('heading',{name:'全部提示词'}).waitFor();
+  await p.getByRole('button',{name:'断开连接'}).click();assert.equal(await p.locator('#detail pre').count(),0);
+  await p.getByRole('button',{name:'本地提示词库'}).click();
+  await p.locator('#rowList').waitFor({state:'visible'});
   assert.deepEqual(pageErrors,[]);
   console.log('PASS · offline HTTP -w → numbered record → built app → authenticated archive reader → exact CRLF Unicode body → disconnect → local vault');
 }finally{await browser?.close();child.kill();await ended;await rm(temp,{recursive:true,force:true});}

@@ -5,7 +5,7 @@ import re
 from zipfile import ZipFile, ZIP_DEFLATED, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
-FIXED = """README.md QUICKSTART.zh-CN.md package.json package-lock.json tsconfig.json vite.config.ts playwright.config.ts index.html .gitignore Start-PromptBox.cmd Start-Archive.cmd run_archive.py docs/VERIFICATION.md docs/RELEASE-QA.md""".split()
+FIXED = """README.md QUICKSTART.zh-CN.md package.json package-lock.json tsconfig.json vite.config.ts playwright.config.ts index.html .gitignore Start-PromptBox.cmd Start-Archive.cmd run_archive.py docs/VERIFICATION.md docs/RELEASE-QA.md docs/screenshots/approved-archive.jpg""".split()
 # Lists are intentional: no private config, SQL DB, release archive, cache or credentials by accident.
 TREE = {
  'src': {'.ts','.tsx','.css'}, 'public': {'.svg','.mjs','.js','.html','.css','.md'},

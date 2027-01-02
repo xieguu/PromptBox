@@ -1,3 +1,13 @@
+# PromptBox 网关 0.7 · 正确界面重新打包
+
+启动：双击 `Start-Archive.cmd` 或 `Start-PromptBox.cmd`（Python 3.10+）。默认首页为此前确认的三栏 PromptBox 2.0 界面；左侧可切换「API 归档库」和原版 IndexedDB 词库。详情见 [中文启动说明](QUICKSTART.zh-CN.md)。
+
+![新版真实归档界面（合成测试内容）](docs/screenshots/approved-archive.jpg)
+
+下方原版文档中的历史截图对应 classic.html，勿与默认新版混淆。
+
+---
+
 # PromptBox
 
 **此联合发行包可直接打开已构建的界面和归档 API。** Windows 安装 Python 3.10+ 后双击 `Start-Archive.cmd`，浏览器打开 `http://127.0.0.1:8765/`，点「API 归档库」。[中文快速上手与存储边界](QUICKSTART.zh-CN.md)。原 5173 本地离线库仍保留，两个端口的 IndexedDB 不相通。
@@ -14,17 +24,6 @@
 
 ## 启动
 
-### 方式一：一体化启动（推荐，含界面 + API 归档库）
-
-环境：Windows 10/11（或 macOS/Linux），Python 3.10+。若为首次从源码克隆，需先执行一次 `npm ci && npm run build` 生成 `dist/`。
-
-- Windows：直接双击 `Start-Archive.cmd`（或在命令行执行 `cmd /c Start-Archive.cmd`）
-- macOS / Linux：`python3 run_archive.py`（无桌面环境可加 `--no-browser`）
-
-启动后浏览器打开 **http://127.0.0.1:8765/**，点击顶部「**API 归档库**」，粘贴终端输出的本次会话令牌（Local session token）即可连接。如需固定令牌，可提前设置环境变量 `UPLOAD_TOKEN`。
-
-### 方式二：仅前端本地开发 / 离线库（5173 端口）
-
 环境：Windows 10/11，Node.js 24 LTS，近期版本的 Edge 或 Chrome。
 
 在项目目录运行：
@@ -35,8 +34,6 @@ npm run dev
 ```
 
 打开 **http://127.0.0.1:5173/**。也可双击 `Start-PromptBox.cmd`：首次安装依赖，构建后自动打开本地页面。关闭命令窗口或按 Ctrl+C 停止服务。
-
-> 注意：`8765` 与 `5173` 属于不同端口，浏览器的 IndexedDB 本地提示词库彼此独立；首页的浏览器卡片与「API 归档库」的本地 SQLite/文件仓库也是分开存储的。详细说明见 [QUICKSTART.zh-CN.md](QUICKSTART.zh-CN.md)。
 
 构建并运行生产版本：
 
@@ -108,27 +105,11 @@ ID 相同或标题和正文均相同视为重复。同名分类合并，分类 I
 
 整理器采用保守规则，不调用模型、不进行语义重写。权重、嵌套括号、变量、模型标签、参数、网址、JSON、公式、代码块和行内代码作为受保护片段保留。中文无标点段落合并时可能插入句号，英文段落之间保留空格；最终结果可手动调整。普通编辑和复制不会调用整理器。
 
-## API 归档库与网关
-
-网关 0.6 联合优化版在原有本地提示词库的基础上，新增了同源的 **API 归档库** 与 **本地网关服务**（默认仅监听 `127.0.0.1:8765`）：
-
-- **归档工作台**：通过首页顶部「API 归档库」（`/archive/index.html`）进入，可浏览、筛选与查看已归档的原文记录与任务状态。
-- **OpenAI 兼容接口**：Base URL 为 `http://127.0.0.1:8765/api/v1`，Model 为 `promptbox-ai`，支持以 `-w` 指令直接写入提示词或文本片段并自动编号归档。
-- **文件直传接口**：支持 `POST /api/v1/files/upload` 上传本地文件，并通过 `GET /api/v1/jobs/{job_id}` 查询处理进度。
-- **本地存储与可选挂载**：默认保存在 `gateway/data/`（可通过 `ARCHIVE_DIR` 自定义），并支持按需配置 CloudPaste 挂载模式。
-
-![归档工作台展示](docs/screenshots/archive-workbench.png)
-
-更多接口与配置说明请查阅 [QUICKSTART.zh-CN.md](QUICKSTART.zh-CN.md) 与 [gateway/API.md](gateway/API.md)。
-
 ## 验证
 
 ```powershell
 npm test
-node --test tests/archive-view.node.mjs
 npm run build
-python -m unittest discover -s gateway -v
-python scripts/test_release.py
 npm run test:e2e
 ```
 
@@ -148,18 +129,9 @@ src/
   types.ts                数据结构
   styles.css              响应式浅紫界面
   media.css               图片、视频展示样式
-public/
-  archive/                API 归档库前端页面与逻辑
-  plugins/                独立接口工具与 AI 处理插件
-gateway/                  Python 归档网关、OpenAI 兼容接口、测试与示例
-tests/                    存储、文本整理与归档视图测试
+tests/                    存储与文本整理测试
 e2e/                      浏览器端到端测试
 docs/screenshots/         实际运行截图
-run_archive.py            一体化本地服务启动脚本（8765）
-Start-Archive.cmd         Windows 一键启动脚本（界面 + 归档 API）
-Start-PromptBox.cmd       Windows 一键启动脚本（5173 离线库）
-QUICKSTART.zh-CN.md       中文快速上手与存储边界说明
-THIRD_PARTY/              第三方运行时许可文件
 ```
 
 技术参考：[Vite 官方文档](https://vite.dev/guide/)、[idb 官方仓库](https://github.com/jakearchibald/idb)。
