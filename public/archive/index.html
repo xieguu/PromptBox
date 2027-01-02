@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="referrer" content="no-referrer"><title>API 归档库 · PromptBox</title><link rel="stylesheet" href="./view.css"></head>
+<body><header><div class="mast"><div class="brand"><span class="brandmark" aria-hidden="true">P</span>PromptBox <span class="divider">/</span><span class="desk">归档工作台</span></div><a href="../" class="back">返回本地提示词库 ↗</a></div></header>
+<main><div class="mastline">档案室 <b>01</b> <span></span> ARCHIVE DESK</div>
+<div class="intro"><div><h1>API 归档库</h1><p>按编号找回 <code>-w</code> 和文件上传保存的原文。</p></div><div class="actions"><button id="lock" hidden>断开连接</button><button id="refresh" type="button">刷新列表</button></div></div>
+<div class="notice"><i></i><div><strong>数据来源：当前网关</strong><small>与浏览器本地的收藏、备份分开保存；显示本地归档不代表已同步 Telegram。纯 GitHub 链接会另入仓库链接清单，不占普通编号。</small></div></div>
+<p id="status" class="status" role="status" aria-live="polite"></p>
+<form id="login" class="auth" hidden><label for="key">网关 API 密钥</label><input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="仅在本次连接使用"><button type="submit">连接归档库</button></form>
+<div class="panes"><section class="list" aria-label="归档记录"><div class="section-head"><h2>归档记录</h2><span class="count" id="count">—</span></div>
+<div class="search"><label for="query">搜索记录</label><input type="search" id="query" placeholder="输入标题、编号或摘要"></div>
+<div class="filters"><label for="type">提示词类型</label><select id="type"><option value="">全部类型</option></select></div><div id="rows"></div></section>
+<section class="detail" aria-label="原文详情"><div id="detail"></div></section></div></main>
+<template id="empty"><div class="detail-empty"><span>02 / READER</span><h2>选取一条记录</h2><p>这里会显示分类、处理结果和未经改写的原文。</p></div></template>
+<noscript>需要启用 JavaScript 才能读取网关。</noscript><script type="module" src="./view.mjs"></script></body></html>

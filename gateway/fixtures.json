@@ -1,0 +1,64 @@
+{
+  "a6c0896ec5ff4282ac7b191f7fbb759f5def058c5c18968370727ba140c3c323": {
+    "category": "software_project",
+    "subcategory": "架构设计",
+    "project": "PromptBox",
+    "title": "PromptBox 示例入库架构",
+    "summary": "上传校验、去重、异步分类与存储适配器设计的虚构样本。",
+    "tags": [
+      "架构",
+      "文件归档",
+      "异步任务"
+    ],
+    "sensitivity": "normal",
+    "confidence": null,
+    "needs_review": false,
+    "classifier": "dot-reviewed-fixture"
+  },
+  "e0ae4c7fefcaead76949606deec735b6e838178c2b21f5573c96ed9c5c593f0d": {
+    "category": "skill",
+    "subcategory": "创作",
+    "project": null,
+    "title": "角色一致性检查 Skill",
+    "summary": "锁定角色参考图，保持跨分镜发型、服饰和饰品一致。",
+    "tags": [
+      "角色",
+      "三视图",
+      "分镜"
+    ],
+    "sensitivity": "normal",
+    "confidence": null,
+    "needs_review": false,
+    "classifier": "dot-reviewed-fixture"
+  },
+  "22f3f7a6d3516cc4068d16b378c9294fb117cc7ded408eeb804ea0473f6a5fbe": {
+    "category": "creative",
+    "subcategory": "漫剧/剧本",
+    "project": null,
+    "title": "月夜钟楼分镜剧本",
+    "summary": "15秒原创惊悚分镜，由钟摆逆转和异常影子制造悬念。",
+    "tags": [
+      "漫剧",
+      "惊悚",
+      "15秒"
+    ],
+    "sensitivity": "normal",
+    "confidence": null,
+    "needs_review": false,
+    "classifier": "dot-reviewed-fixture"
+  },
+  "d0343e4e71861577839658dec6900fb458460ae09a022bf156101c72512af209": {
+    "category": "review",
+    "subcategory": null,
+    "project": null,
+    "title": "未命名记录",
+    "summary": "数字记录无足够上下文判断用途。",
+    "tags": [
+      "待确认"
+    ],
+    "sensitivity": "normal",
+    "confidence": null,
+    "needs_review": true,
+    "classifier": "dot-reviewed-fixture"
+  }
+}

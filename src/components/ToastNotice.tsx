@@ -12,7 +12,7 @@ export function ToastNotice({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    ref.current?.showPopover();
+    ref.current?.showPopover?.();
   }, [text, error]);
   return (
     <div

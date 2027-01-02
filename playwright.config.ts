@@ -10,14 +10,18 @@ export default defineConfig({
   reporter: [["list"]],
   use: {
     baseURL: "http://127.0.0.1:5173",
-    channel: "msedge",
+    // Keep Edge as the normal Windows target; CI may supply a Chromium executable.
+    ...(process.env.PROMPTBOX_BROWSER_EXECUTABLE
+      ? { launchOptions: { executablePath: process.env.PROMPTBOX_BROWSER_EXECUTABLE } }
+      : { channel: "msedge" }),
     headless: true,
     viewport: { width: 1440, height: 1000 },
     trace: "retain-on-failure",
     screenshot: "only-on-failure",
   },
   webServer: {
-    command: "npm run dev",
+    // Production preview avoids HMR and exercises the exact shipped build.
+    command: process.env.PROMPTBOX_E2E_SERVE === "preview" ? "npm run preview" : "npm run dev",
     url: "http://127.0.0.1:5173",
     reuseExistingServer: !process.env.CI,
     timeout: 30_000,

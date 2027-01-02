@@ -12,3 +12,9 @@ release/
 !.env.example
 docs/screenshots/ai-live.png
 docs/screenshots/ai-protocols-live.png
+
+# Private archive/runtime material (never commit or bundle)
+gateway/data/
+__pycache__/
+*.pyc
+gateway/demo-results.json

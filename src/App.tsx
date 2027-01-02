@@ -326,6 +326,7 @@ export default function App() {
             <p>收好灵感，轻松创作。</p>
           </div>
           <div className="header-actions">
+            <a className="btn archive-link" href="./archive/index.html" aria-label="API 归档库"><Database size={17} />API 归档库</a>
             <button
               className="btn"
               aria-label="导入提示词"
